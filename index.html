@@ -1,72 +1,61 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PartRevive | Hard-to-find replacement parts</title>
-<meta name="description" content="Hard-to-find replacement parts for appliances, outdoor power equipment, vintage audio and RV gear.">
+<meta name="description" content="PartRevive is an independent US business researching spare parts for household, outdoor and office equipment.">
+<title>PartRevive | Replacement parts research</title>
 <style>
-  :root { --ink:#1d2430; --muted:#5b6575; --line:#e3e7ee; --bg:#f7f8fa; --accent:#1f6feb; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:#fff; line-height:1.6; }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
-  header { background: var(--ink); color:#fff; padding: 72px 0 64px; }
-  header h1 { margin:0 0 12px; font-size: 2.4rem; letter-spacing:-0.02em; }
-  header p { margin:0; font-size:1.2rem; color:#c9d1dd; max-width: 40em; }
-  section { padding: 48px 0; border-bottom: 1px solid var(--line); }
-  h2 { font-size:1.4rem; margin:0 0 16px; }
-  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap:16px; }
-  .card { background: var(--bg); border:1px solid var(--line); border-radius:10px; padding:18px; }
-  .card h3 { margin:0 0 6px; font-size:1.05rem; }
-  .card p { margin:0; color:var(--muted); font-size:0.95rem; }
-  .contact { background: var(--bg); }
-  a { color: var(--accent); }
-  footer { padding: 28px 0 40px; color: var(--muted); font-size: 0.85rem; }
+:root{color-scheme:light;--ink:#172e29;--teal:#175347;--paper:#f8f7f1;--line:#c9d1c7;--lime:#d9ed97}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}
+.shell{width:min(1120px,90%);margin:auto}
+header,nav,footer,.hero,.section{display:flex;align-items:center}
+header{justify-content:space-between;padding:1.25rem 0;border-bottom:1px solid var(--line);gap:1rem}
+nav{gap:clamp(.75rem,3vw,2.5rem)}
+a{color:var(--teal);text-underline-offset:.25em}
+nav a,.brand{text-decoration:none;color:inherit}
+nav a:hover,.brand:hover{text-decoration:underline}
+.brand{font-size:1.45rem;font-weight:760;letter-spacing:-.06em}
+.hero{gap:5%;padding:clamp(3rem,8vw,6rem) 0;justify-content:space-between}
+.hero article{max-width:39rem;flex:1}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.08;letter-spacing:-.045em;text-wrap:balance}
+h1{font-size:clamp(3rem,6vw,5.6rem)}
+h2{font-size:clamp(2rem,4vw,3.4rem)}
+.hero p{margin:1.25rem 0 1.7rem;max-width:35rem;font-size:1.13rem}
+.button{display:inline-block;padding:.72rem 1.2rem;background:var(--teal);color:white;border-radius:.2rem;font-weight:600;text-decoration:none}
+.button:hover{background:var(--ink)}
+figure{width:35%;aspect-ratio:1.12;display:grid;place-items:center;position:relative;overflow:hidden;background-color:var(--ink);background-image:linear-gradient(#385047 1px,transparent 1px),linear-gradient(90deg,#385047 1px,transparent 1px);background-size:24px 24px}
+figure:before{content:"";width:62%;aspect-ratio:1;border:1px dashed #98ada3;border-radius:50%;position:absolute}
+.knob{width:48%;aspect-ratio:1;border-radius:50%;position:relative;background:repeating-conic-gradient(from 1deg,#9eb96c 0deg 5deg,var(--lime) 6deg 11deg);box-shadow:4px 8px 0 #0c211c}
+.knob:before{content:"";position:absolute;inset:9%;border:1px solid #718655;border-radius:50%;background:radial-gradient(circle at 34% 25%,#e3f3ab,#b6d17f)}
+.knob:after{content:"";position:absolute;left:46%;top:29%;height:14%;width:6%;background:var(--ink);transform-origin:center 150%;transform:rotate(-37deg);border-radius:2px}
+figcaption{position:absolute;bottom:.6rem;left:.9rem;color:#e2e9d9;font:small monospace}
+.section{align-items:flex-start;gap:7%;border-top:1px solid var(--line);padding:3.5rem 0}
+.section h2{flex:0 0 34%}
+.section>div{max-width:42rem}
+h3{font-size:1.1rem;margin:1.2rem 0 .25rem}
+.contact{background:#e6eddd}
+.contact .section{border:0}
+.contact a{display:inline-block;margin-top:.8rem;font-weight:650;overflow-wrap:anywhere}
+footer{justify-content:space-between;gap:1rem;padding:1.5rem 0;color:#4a5c51;font-size:.9rem}
+:focus-visible{outline:3px solid #ab651b;outline-offset:4px}
+@media(max-width:720px){header{align-items:baseline}nav{font-size:.88rem}.hero,.section{display:grid;gap:1.5rem}figure{width:100%;aspect-ratio:2}.knob{width:29%}figure:before{width:38%}.section{padding:2.5rem 0}footer{flex-wrap:wrap}}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <h1>PartRevive</h1>
-    <p>Hard-to-find replacement parts for appliances, outdoor power equipment, vintage audio and RV gear.</p>
-  </div>
-</header>
-
-<main>
-  <section>
-    <div class="wrap">
-      <h2>What we do</h2>
-      <p>Small parts break, and manufacturers often stop making them. A $3 knob or clip can sideline a $600 appliance.
-      We track down the replacement parts people are searching for and make them available: knobs, clips, latches,
-      hinges, caps and brackets that fit and work like the originals.</p>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2>What we cover</h2>
-      <div class="grid">
-        <div class="card"><h3>Appliances</h3><p>Washer and dryer knobs, dishwasher rack clips, refrigerator bins and end caps.</p></div>
-        <div class="card"><h3>Lawn &amp; garden</h3><p>Mower, trimmer and snow blower parts.</p></div>
-        <div class="card"><h3>Vintage audio</h3><p>Turntable, receiver and cassette deck knobs, feet and dust cover hinges.</p></div>
-        <div class="card"><h3>RV &amp; camping</h3><p>Camper interior hardware, latches and cooler parts.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="contact">
-    <div class="wrap">
-      <h2>Can't find a part?</h2>
-      <p>Tell us the brand, model and part number, and we'll let you know if we can help.<br>
-      Contact: <a href="mailto:brennanbelei@protonmail.com">brennanbelei@protonmail.com</a></p>
-    </div>
-  </section>
+<header class="shell"><a class="brand" href="#top">PartRevive</a><nav aria-label="Main navigation"><a href="#research">Research</a><a href="#contact">Contact</a></nav></header>
+<main id="top">
+<section class="hero shell"><article><h1>Researching hard-to-find replacement parts.</h1><p>PartRevive is an independent US research business focused on spare parts for everyday equipment.</p><a class="button" href="#contact">Get in touch &rarr;</a></article>
+<figure role="img" aria-label="Illustration of a ridged control knob on a drafting grid"><span class="knob"></span><figcaption>Control knob &nbsp;/&nbsp; illustration</figcaption></figure></section>
+<section id="research" class="section shell"><h2>What we research</h2><div><p>We study spare parts for household appliances, outdoor equipment, vintage audio and office machines.</p>
+<h3>Parts in focus</h3><p>Our research ranges from mower drive grips and refrigerator shelf caps to turntable feet, RV latches and office equipment tray guides.</p>
+</div></section>
+<section id="contact" class="contact"><div class="section shell"><h2>Work with PartRevive</h2><div><p>I'm Brennan Belei, founder of PartRevive. If you work with spare parts and would like to discuss our research, I'd be glad to hear from you.</p>
+<h3>Have a hard-to-find part?</h3><p>Send the equipment make, model and part number if you have it. A photo of the broken component can also help identify it.</p>
+<a href="mailto:brennanbelei@protonmail.com">brennanbelei@protonmail.com</a></div></div></section>
 </main>
-
-<footer>
-  <div class="wrap">
-    Brand names are used only to describe compatibility. We are not affiliated with or endorsed by any manufacturer.
-  </div>
-</footer>
+<footer class="shell"><strong>PartRevive</strong><span>Brand and model names identify equipment compatibility.</span></footer>
 </body>
 </html>
