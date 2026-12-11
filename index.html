@@ -42,15 +42,38 @@ h3{font-size:1.1rem;margin:1.2rem 0 .25rem}
 footer{justify-content:space-between;gap:1rem;padding:1.5rem 0;color:#4a5c51;font-size:.9rem}
 :focus-visible{outline:3px solid #ab651b;outline-offset:4px}
 @media(max-width:720px){header{align-items:baseline}nav{font-size:.88rem}.hero,.section{display:grid;gap:1.5rem}figure{width:100%;aspect-ratio:2}.knob{width:29%}figure:before{width:38%}.section{padding:2.5rem 0}footer{flex-wrap:wrap}}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .hero article { animation: arrive 450ms ease-out; }
+  .knob { animation: dial-positions 18s ease-in-out infinite; }
+  .button { transition: transform 160ms ease, background-color 160ms ease; }
+  .button:is(:hover, :focus-visible) { transform: translateY(-2px); }
+  @keyframes arrive {
+    from { opacity: .65; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes dial-positions {
+    0%, 90%, 100% { transform: rotate(0deg); }
+    15%, 25% { transform: rotate(48deg); }
+    40%, 50% { transform: rotate(104deg); }
+    70%, 80% { transform: rotate(-24deg); }
+  }
+}
 </style>
 </head>
 <body>
 <header class="shell"><a class="brand" href="#top">PartRevive</a><nav aria-label="Main navigation"><a href="#research">Research</a><a href="#contact">Contact</a></nav></header>
 <main id="top">
 <section class="hero shell"><article><h1>Researching hard-to-find replacement parts.</h1><p>PartRevive is an independent US research business focused on spare parts for everyday equipment.</p><a class="button" href="#contact">Get in touch &rarr;</a></article>
-<figure role="img" aria-label="Illustration of a ridged control knob on a drafting grid"><span class="knob"></span><figcaption>Control knob &nbsp;/&nbsp; illustration</figcaption></figure></section>
-<section id="research" class="section shell"><h2>What we research</h2><div><p>We study spare parts for household appliances, outdoor equipment, vintage audio and office machines.</p>
-<h3>Parts in focus</h3><p>Our research ranges from mower drive grips and refrigerator shelf caps to turntable feet, RV latches and office equipment tray guides.</p>
+<figure><span class="knob" role="img" aria-label="Ridged control knob"></span><figcaption>Control knob &nbsp;/&nbsp; illustration</figcaption></figure></section>
+<section id="research" class="section shell"><h2>What we research</h2><div>
+<p>A refrigerator can keep cooling long after a shelf end cap cracks. A printer can still feed paper after one of its tray guides goes missing, but keeping a stack aligned gets harder. We study the small components that make a difference to the people who still use this equipment.</p>
+<h3>Identifying the right part</h3>
+<p>Two mower drive grips can look alike and attach to the handle in different ways. We look at model numbers, mounting details and part numbers to understand which version an owner needs. On older equipment, that can mean tracing an original part number to the one used in a newer catalog.</p>
+<h3>What owners can still find</h3>
+<p>Can someone buy a single turntable foot, or does it come only in a set? Is an RV cabinet latch available on its own, or listed with the entire door assembly? We research how replacements are sold and what choices remain as equipment ages.</p>
+<h3>Where the same questions turn up</h3>
+<p>Our work spans the home, workshop and office. A missing mixer fader cap and a broken copier tray guide belong to different trades, yet both searches can start with the same problem: the owner knows exactly what the piece does and has no idea what the catalog calls it.</p>
 </div></section>
 <section id="contact" class="contact"><div class="section shell"><h2>Work with PartRevive</h2><div><p>I'm Brennan Belei, founder of PartRevive. If you work with spare parts and would like to discuss our research, I'd be glad to hear from you.</p>
 <h3>Have a hard-to-find part?</h3><p>Send the equipment make, model and part number if you have it. A photo of the broken component can also help identify it.</p>
